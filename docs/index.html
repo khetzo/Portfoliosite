@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="phones.css?v=3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d0f14'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23c8f53c'%3EM%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -20,6 +21,8 @@
     <nav class="links" id="links" aria-label="Main">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
+      <a href="#apps">Apps</a>
+      <a href="#journey">Journey</a>
       <a href="#projects">Projects</a>
       <a href="#contact" class="btn small">Contact me</a>
     </nav>
@@ -33,7 +36,7 @@
     <div class="wrap herogrid">
       <div class="herotext">
         <p class="pill reveal"><span class="dot"></span> Software developer · Polokwane, South Africa</p>
-        <h1 class="reveal">Hi, I'm Mbedzi Eli. I build apps people enjoy using.</h1>
+        <h1 class="reveal">Hi, I'm Mbedzi Eli.<br>I build <span class="typed" id="typed">mobile apps</span><span class="caret" aria-hidden="true"></span></h1>
         <p class="lead reveal">Full-stack software developer in Polokwane, South Africa. I design and build mobile and web apps with React, React Native and TypeScript, and I'm the founder of Creative Coder.</p>
         <div class="cta reveal">
           <a class="btn" href="#projects">See my work <span aria-hidden="true">→</span></a>
@@ -51,6 +54,9 @@
         <div class="float f1"><b>2+ yrs</b><span>building apps</span></div>
         <div class="float f2"><span class="live"></span><b>React · TS</b><span>front to back</span></div>
         <div class="float f3"><b>BSc</b><span>Maths &amp; Computer Science</span></div>
+        <div class="code"><div class="codebar"><i></i><i></i><i></i><span>queue.ts</span></div><pre><code><span class="k">const</span> spot = <span class="k">await</span> joinQueue(salon)
+notify(<span class="s">`You're #${spot}`</span>)
+<span class="c">// live updates, every second</span></code></pre></div>
       </div>
     </div>
   </section>
@@ -75,6 +81,21 @@
     </div>
   </section>
 
+  <section class="band" id="journey">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>My journey</h2>
+        <p>From maths and computer science to building my own products.</p>
+      </div>
+      <ol class="timeline">
+        <li class="reveal"><span class="when">2024</span><div><h3>BSc graduate</h3><p>Mathematics and Computer Science at the University of Limpopo. Early projects like iStudy, CameraAI and a probability game.</p></div></li>
+        <li class="reveal"><span class="when">2025</span><div><h3>Full-stack developer</h3><p>Building and shipping React and TypeScript apps across front end and back end, and helping newer developers get set up and unstuck.</p></div></li>
+        <li class="reveal"><span class="when">2026</span><div><h3>Founded Creative Coder</h3><p>Started my own software studio in Polokwane and began building Saloon and LiftMe.</p></div></li>
+        <li class="reveal now"><span class="when">Now</span><div><h3>Building and learning</h3><p>Taking Saloon and LiftMe towards launch, and exploring connected devices and brain-signal (EEG) projects.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="band tint" id="skills">
     <div class="wrap">
       <div class="head reveal">
@@ -85,11 +106,120 @@
     </div>
   </section>
 
+  <section class="band companies" id="apps">
+    <div class="wrap">
+      <div class="head reveal"><div><p class="kicker">Apps I'm building</p><h2>Two products, built end to end.</h2></div><p>Design, mobile app, back end and payments: I build each one myself under Creative Coder. Tap the screens.</p></div>
+      <div class="co reveal">
+        <div class="cotext">
+          <div class="cologo"><span class="slogo" role="img" aria-label="Saloon"><span aria-hidden="true">sal</span><svg class="oo" viewBox="0 -8 108 108" aria-hidden="true"><path class="a" d="M36 54 L48 62 Q66 38 86 6 Q84 2 80 4 Q58 28 36 54 Z"/><path class="a" d="M72 54 L60 62 Q42 38 22 6 Q24 2 28 4 Q50 28 72 54 Z"/><circle class="h" cx="54" cy="41" r="4.5"/><circle class="h ra" cx="26" cy="74" r="19" stroke-width="14"/><circle class="h ra" cx="82" cy="74" r="19" stroke-width="14"/><circle class="a" cx="30" cy="71" r="8.5"/><circle class="a" cx="78" cy="71" r="8.5"/></svg><svg class="nn" viewBox="0 -8 60 108" aria-hidden="true"><defs><clipPath id="nccc"><path d="M2 100 V68 C 2 52 14 43 30 43 C 46 43 58 52 58 68 V100 H43 V70 C 43 62 38 58 30 58 C 22 58 17 62 17 70 V100 Z"/></clipPath><clipPath id="fncc"><path d="M 24.57 54.63 H 34.49 Q 35.77 54.63 36.05 56.04 L 38.04 65.4 C 39.03 69.94 38.75 78.45 37.47 84.4 C 36.48 88.37 33.36 90.07 29.53 90.07 C 25.7 90.07 22.58 88.37 21.59 84.4 C 20.31 78.45 20.03 69.94 21.02 65.4 L 23.01 56.04 Q 23.29 54.63 24.57 54.63 Z"/></clipPath></defs><path class="t" d="M2 100 V68 C 2 52 14 43 30 43 C 46 43 58 52 58 68 V100 H43 V70 C 43 62 38 58 30 58 C 22 58 17 62 17 70 V100 Z"/><path class="a" clip-path="url(#nccc)" d="M-4 40 H64 V74 C 52 66 42 64 30 64 C 18 64 8 66 -4 74 Z"/><path class="hs" d="M12 58 C 15 52 21 48 28 47" fill="none" stroke-width="3.6" stroke-linecap="round" opacity=".85"/><path class="hs" d="M 24.57 54.63 H 34.49 Q 35.77 54.63 36.05 56.04 L 38.04 65.4 C 39.03 69.94 38.75 78.45 37.47 84.4 C 36.48 88.37 33.36 90.07 29.53 90.07 C 25.7 90.07 22.58 88.37 21.59 84.4 C 20.31 78.45 20.03 69.94 21.02 65.4 L 23.01 56.04 Q 23.29 54.63 24.57 54.63 Z" fill="none" stroke-width="3.2" stroke-linejoin="round"/><path d="M 24.57 54.63 H 34.49 Q 35.77 54.63 36.05 56.04 L 38.04 65.4 C 39.03 69.94 38.75 78.45 37.47 84.4 C 36.48 88.37 33.36 90.07 29.53 90.07 C 25.7 90.07 22.58 88.37 21.59 84.4 C 20.31 78.45 20.03 69.94 21.02 65.4 L 23.01 56.04 Q 23.29 54.63 24.57 54.63 Z" fill="#F6D5CB"/><path clip-path="url(#fncc)" d="M30 50 H40 V95 H34 Z" fill="#EDB8A6" opacity=".8"/><path clip-path="url(#fncc)" d="M 19.18 52.93 H 40.45 V 62.28 C 36.9 60.58 33.36 59.87 29.53 59.87 C 25.7 59.87 22.16 60.58 18.61 62.28 Z" fill="#0D1210"/><path d="M 25.13 81.57 C 23.43 79.3 20.88 80.72 22.3 82.99 L 25.13 85.54 L 27.69 82.7 C 28.82 80.72 26.55 79.3 25.13 81.57 Z" fill="none" stroke="#0D1210" stroke-width=".9" stroke-linejoin="round"/><path d="M 24.57 54.63 H 34.49 Q 35.77 54.63 36.05 56.04 L 38.04 65.4 C 39.03 69.94 38.75 78.45 37.47 84.4 C 36.48 88.37 33.36 90.07 29.53 90.07 C 25.7 90.07 22.58 88.37 21.59 84.4 C 20.31 78.45 20.03 69.94 21.02 65.4 L 23.01 56.04 Q 23.29 54.63 24.57 54.63 Z" fill="none" stroke="#0D1210" stroke-width="1.1" stroke-linejoin="round"/></svg></span></div>
+          <h3>Skip the wait at the salon.</h3>
+          <p>Saloon lets customers find nearby hair and beauty salons, join the live queue or book a time, and pay deposits in the app. Every paid service fills the customer's card, and salons are paid straight into their own bank accounts.</p>
+          <div class="style">
+            <div><span>Colours</span><div class="sw"><i style="background:#0D1210" title="#0D1210"></i><i style="background:#F3EEE2" title="#F3EEE2"></i><i style="background:#3DDC84" title="#3DDC84"></i></div></div>
+            <div><span>Type</span><b>Bricolage Grotesque and Manrope</b></div>
+            <div><span>Look</span><b>Dark map screens, a scissors logo, rounded cards and live animations</b></div>
+          </div>
+          <a class="btn lime" id="salonLink" href="https://saloon-site.pages.dev">Visit Saloon <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="cophone" aria-label="Saloon app preview" data-demo><div class="dphone"><div class="dscr">
+        <div class="dview on" data-v="0">
+          <div class="dmap"><i class="dp a"></i><i class="dp b"></i><i class="dp c"></i><i class="dme"></i></div>
+          <div class="dtop"><span class="dround"><svg viewBox="0 0 24 24"><path d="M20 20l-4.5-4.5"/><circle cx="11" cy="11" r="6.5"/></svg></span><span class="dround"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Zm4 4h4"/></svg></span></div>
+          <div class="dturnbar"><span class="dtb-n">04</span><span><b>You are No. 04</b><small>Glow Studio · tap to see your turn</small></span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+          <div class="dsheet">
+            <div class="dhi"><b>Hi Lerato</b><em>3 with no wait</em></div>
+            <div class="dask"><svg viewBox="0 0 24 24"><path d="M20 20l-4.5-4.5"/><circle cx="11" cy="11" r="6.5"/></svg><span class="dtype">What do you need?</span><span class="dnow"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/></svg>Now</span><span class="dlater"><svg viewBox="0 0 24 24"><path d="M8 3v4M16 3v4M3.5 10h17"/><rect x="3.5" y="5" width="17" height="15.5" rx="3"/></svg>Later</span></div>
+            <small class="dlab">Choose the service · required</small>
+            <div class="dchips"><span class="on">Braids</span><span class="">Hair cut</span><span class="">Nails</span><span class="">Makeup</span><span class="">Wig install</span><span class="">Lashes</span></div>
+          </div>
+        </div>
+        <div class="dview" data-v="1">
+          <div class="mapvp"><div class="mpan"><div class="mgrid"></div><i class="mpin on" style="left:30%;top:38%"><span>Glow</span></i><i class="mpin" style="left:68%;top:24%"><span>Kutz</span></i><i class="mpin" style="left:58%;top:62%"><span>Lush</span></i><i class="mme" style="left:44%;top:46%"></i></div></div>
+          <div class="dsearch"><svg viewBox="0 0 24 24"><path d="M20 20l-4.5-4.5"/><circle cx="11" cy="11" r="6.5"/></svg>Search location or salon</div>
+          <div class="mcards"><div class="mcard on"><div class="mimg"><svg viewBox="0 0 24 24" class="cat"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><span class="mopen"><i></i>Open now</span><span class="mrate"><svg viewBox="0 0 24 24" class="st"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg>4.8</span></div><div class="mbody"><b>Glow Studio</b><small>Nails, Braids · 0.8 km</small><div class="mrow"><span class="mw"><small>WAIT NOW</small><b class="g">No wait</b></span><span class="mb"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span><span class="mb"><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></svg></span><span class="mb f"><svg viewBox="0 0 24 24"><path d="M8 3v4M16 3v4M3.5 10h17"/><rect x="3.5" y="5" width="17" height="15.5" rx="3"/></svg></span></div></div></div><div class="mcard"><div class="mimg"><svg viewBox="0 0 24 24" class="cat"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><span class="mopen"><i></i>Open now</span><span class="mrate"><svg viewBox="0 0 24 24" class="st"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg>4.6</span></div><div class="mbody"><b>Kutz Barbers</b><small>Hair cut · 1.2 km</small><div class="mrow"><span class="mw"><small>WAIT NOW</small><b class="">~15 min</b></span><span class="mb"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span><span class="mb"><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></svg></span><span class="mb f"><svg viewBox="0 0 24 24"><path d="M8 3v4M16 3v4M3.5 10h17"/><rect x="3.5" y="5" width="17" height="15.5" rx="3"/></svg></span></div></div></div><div class="mcard"><div class="mimg"><svg viewBox="0 0 24 24" class="cat"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><span class="mopen"><i></i>Open now</span><span class="mrate"><svg viewBox="0 0 24 24" class="st"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg>4.9</span></div><div class="mbody"><b>Lush Beauty</b><small>Makeup, Lashes · 2.0 km</small><div class="mrow"><span class="mw"><small>WAIT NOW</small><b class="">~30 min</b></span><span class="mb"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span><span class="mb"><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></svg></span><span class="mb f"><svg viewBox="0 0 24 24"><path d="M8 3v4M16 3v4M3.5 10h17"/><rect x="3.5" y="5" width="17" height="15.5" rx="3"/></svg></span></div></div></div></div>
+        </div>
+        <div class="dview" data-v="2">
+          <div class="dmap small"><i class="dp a"></i><i class="dme"></i><svg class="droute" viewBox="0 0 200 120" preserveAspectRatio="none"><path d="M40 100 C 70 80, 110 70, 150 30"/></svg></div>
+          <div class="ddist">0.8 km · 3 min drive</div>
+          <div class="dcardt">
+            <small class="dtag">NO. 04 · IN THE QUEUE</small>
+            <div class="dbig"><b class="dwaitc">~25 min</b><span class="dno"><small>NO.</small>04</span></div>
+            <small class="dsm daheadc">3 people before you</small>
+          </div>
+          <div class="drow"><span><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/></svg></span><span><b>Pay the R50 deposit</b><small>It keeps your spot. The rest you pay after.</small></span></div>
+          <div class="drow light"><span>Gel nails</span><b>R250</b></div>
+        </div>
+        <div class="dview" data-v="3">
+          <div class="dme-head"><span class="dav big">L</span><span><b>Lerato</b><small>Polokwane</small></span></div>
+          <div class="dmini"><small>Saloon card</small><b>R186.50</b><span>Covers 2 services</span></div>
+          <div class="dmenu"><span><svg viewBox="0 0 24 24"><path d="M8 3v4M16 3v4M3.5 10h17"/><rect x="3.5" y="5" width="17" height="15.5" rx="3"/></svg>My bookings</span><span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Saved salons</span><span><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Zm4 4h4"/></svg>Notifications</span><span><svg viewBox="0 0 24 24"><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/><circle cx="12" cy="8.5" r="4"/></svg>Account</span></div>
+        </div>
+        <div class="dtabs">
+          <button type="button" data-go="0" class="on" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8"/></svg><span>Home</span></button>
+          <button type="button" data-go="1" aria-label="Map"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Map</span></button>
+          <button type="button" data-go="2" aria-label="My turn"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/></svg><span>My turn</span></button>
+          <button type="button" data-go="3" aria-label="Me"><svg viewBox="0 0 24 24"><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/><circle cx="12" cy="8.5" r="4"/></svg><span>Me</span></button>
+          <i class="tap"></i>
+        </div>
+      </div></div></div>
+      </div>
+
+      <div class="co flip reveal" id="liftme">
+        <div class="cotext">
+          <div class="cologo"><span class="llogo" role="img" aria-label="LiftMe"><span class="lm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span><span aria-hidden="true">liftme</span></span></div>
+          <h3>Ride with someone going your way.</h3>
+          <p>LiftMe matches people who need a lift with drivers already heading the same direction. Riders pay only for their seat, everyone is ID checked, families can follow trips live, and bakkie and truck owners help people move.</p>
+          <div class="style">
+            <div><span>Colours</span><div class="sw"><i style="background:#0D1210" title="#0D1210"></i><i style="background:#F3EEE2" title="#F3EEE2"></i><i style="background:#3DDC84" title="#3DDC84"></i></div></div>
+            <div><span>Type</span><b>Bricolage Grotesque and Manrope</b></div>
+            <div><span>Look</span><b>Green arrow mark, floating pill menu, glass panels over the map</b></div>
+          </div>
+          <a class="btn lime" id="liftmeLink" href="https://liftme-site.pages.dev">Visit LiftMe <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="cophone" aria-label="LiftMe app preview" data-demo><div class="dphone"><div class="dscr">
+        <div class="dview on" data-v="0">
+          <div class="dmap"><i class="dcar c1"><svg viewBox="0 0 24 24"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11v6h-2v2h-2v-2H9v2H7v-2H5z"/></svg></i><i class="dcar c2"><svg viewBox="0 0 24 24"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11v6h-2v2h-2v-2H9v2H7v-2H5z"/></svg></i><i class="dcar c3"><svg viewBox="0 0 24 24"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11v6h-2v2h-2v-2H9v2H7v-2H5z"/></svg></i><i class="dme"></i></div>
+          <div class="lhead"><span class="lmark"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span><span class="lglass"><small>Ndi madekwana,</small><b>Lerato</b></span></div>
+          <div class="dsheet">
+            <div class="dask"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg><span class="dtype" data-hint="Where to?" data-say="Polokwane, today 14:00">Where to?</span></div>
+            <small class="dtag" style="display:block;margin:12px 0 8px">GOING YOUR WAY</small>
+            <div class="dsalon"><span class="dav">TM</span><span><b>Thabo · 2 seats</b><small>To Polokwane · leaves 14:30</small></span><span class="dwait"><small>SEAT</small><b class="g">R60</b></span></div>
+            <div class="dsalon"><span class="dav">NK</span><span><b>Nandi · 1 seat</b><small>To Thohoyandou · 15:10</small></span><span class="dwait"><small>SEAT</small><b>R45</b></span></div>
+          </div>
+        </div>
+        <div class="dview" data-v="1">
+          <div class="lpage"><b class="ltitle">My trips</b>
+            <div class="lseg"><span class="on">Upcoming</span><span>Requests</span></div>
+            <div class="ltrip"><small class="dtag">DRIVER COMING</small><b>Thohoyandou → Polokwane</b><small>Today 14:30 · Thabo, white hatchback</small><div class="lseats"><i class="on"></i><i class="on"></i><i></i><i></i></div><span class="lbtn">Open trip</span></div>
+            <div class="ltrip dim"><small class="dtag w">WAITING</small><b>Polokwane → Louis Trichardt</b><small>Sat 08:00 · Drivers on your road were told</small><span class="lbtn ghost">See offers</span></div>
+          </div>
+        </div>
+        <div class="dview" data-v="2">
+          <div class="lpage"><b class="ltitle">How I pay</b>
+            <small class="dtag" style="display:block;margin:10px 0 4px">YOU PAY THE DRIVER DIRECTLY</small>
+            <small style="display:block;margin-bottom:12px">Tap their payment link, scan their bank QR, or pay cash.</small>
+            <div class="lpay on"><span><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span><span><b>Payment link</b><small>Opens your bank / SnapScan with the amount</small></span></div>
+            <div class="lpay"><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 20h1"/></svg></span><span><b>Bank QR</b><small>Use your own banking app</small></span></div>
+            <div class="lpay"><span><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span><span><b>Cash</b><small>Hand it over when you get out</small></span></div>
+          </div>
+        </div>
+        <div class="dview" data-v="3">
+          <div class="dme-head"><span class="dav big">L</span><span><b>Lerato</b><small class="lver"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg>Verified</small></span></div>
+          <div class="lstats"><span><b>12</b><small>Lifts taken</small></span><span><b>R340</b><small>Saved vs taxi</small></span></div>
+          <div class="dmenu"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Social accounts</span><span><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg>Safety and emergency contacts</span><span><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M16 13h2"/><path d="M2 10h20"/></svg>How I pay</span><span><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 0 4v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4a2 2 0 0 1 0-4V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M13 4v14"/></svg>Help and report</span></div>
+        </div>
+        <div class="ptabs"><button type="button" data-go="0" class="on" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button><button type="button" data-go="1" class="" aria-label="Trips"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 0 4v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4a2 2 0 0 1 0-4V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M13 4v14"/></svg><span>Trips</span></button><button type="button" data-go="2" class="" aria-label="Pay"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M16 13h2"/><path d="M2 10h20"/></svg><span>Pay</span></button><button type="button" data-go="3" class="" aria-label="Me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Me</span></button></div>
+      </div></div></div>
+      </div>
+      <p class="samp">App screens show sample names and prices.</p>
+    </div>
+  </section>
+
   <section class="band" id="projects">
     <div class="wrap">
       <div class="head reveal">
-        <h2>Featured projects</h2>
-        <p>Products I'm building now under Creative Coder.</p>
+        <h2>More of my work</h2>
+        <p>My company, and projects from my GitHub.</p>
       </div>
       <div class="featured" id="featured"></div>
       <div class="head reveal more">
@@ -132,6 +262,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

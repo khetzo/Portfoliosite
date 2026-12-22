@@ -40,11 +40,12 @@
 
   // featured projects (live sites)
   const featured = [
-    { name: 'Saloon', status: 'In development', text: 'Find nearby salons, join the queue or book, and pay deposits in the app. Salons are paid straight to their bank.', url: 'https://saloon-site.pages.dev', img: './assets/saloon-icon.png', glow: 'rgba(61,220,132,.38)' },
-    { name: 'LiftMe', status: 'In development', text: 'Share a lift with drivers already going your way, with safety tools and an option to hire transport for moving.', url: 'https://liftme-site.pages.dev', img: './assets/liftme-icon.png', glow: 'rgba(61,220,132,.3)' },
+    /* Saloon and LiftMe have their own phones above */
+    { skip: 1, name: 'Saloon', status: 'In development', text: 'Find nearby salons, join the queue or book, and pay deposits in the app. Salons are paid straight to their bank.', url: 'https://saloon-site.pages.dev', img: './assets/saloon-icon.png', glow: 'rgba(61,220,132,.38)' },
+    { skip: 1, name: 'LiftMe', status: 'In development', text: 'Share a lift with drivers already going your way, with safety tools and an option to hire transport for moving.', url: 'https://liftme-site.pages.dev', img: './assets/liftme-icon.png', glow: 'rgba(61,220,132,.3)' },
     { name: 'Creative Coder', status: 'My company', text: 'A software studio in Polokwane that builds mobile apps, websites and connected devices.', url: 'https://creative-coder-site.pages.dev', img: '', glow: 'rgba(200,245,60,.28)' },
   ];
-  $('#featured').innerHTML = featured.map(f => `<a class="feat reveal" href="${f.url}" target="_blank" rel="noopener" style="--g:${f.glow}">
+  $('#featured').innerHTML = featured.filter(f => !f.skip).map(f => `<a class="feat reveal" href="${f.url}" target="_blank" rel="noopener" style="--g:${f.glow}">
       <div class="glow"></div>
       <div class="art">${f.img ? `<img src="${f.img}" width="118" height="118" alt="" loading="lazy">` : `<span class="ccmark">${icon('<path d="M9 7 4 12l5 5M15 7l5 5-5 5"/>')}</span>`}</div>
       <span class="status">${f.status}</span><h3>${f.name}</h3><p>${f.text}</p><span class="go">Visit the site <span aria-hidden="true">→</span></span></a>`).join('');
@@ -130,7 +131,97 @@
 
   $('#year').textContent = new Date().getFullYear();
 
+  // hero: the role types itself, then changes
+  const typed = $('#typed');
+  if (typed && !reduce) {
+    const roles = ['mobile apps', 'web apps', 'clean interfaces', 'real-time back ends', 'products people enjoy'];
+    let r = 0, i = roles[0].length, del = true;
+    const step = () => {
+      const w = roles[r];
+      if (del) { i--; typed.textContent = w.slice(0, i); if (i === 0) { del = false; r = (r + 1) % roles.length; } return setTimeout(step, 40); }
+      i++; typed.textContent = roles[r].slice(0, i);
+      if (i === roles[r].length) { del = true; return setTimeout(step, 2200); }
+      setTimeout(step, 70);
+    };
+    setTimeout(step, 2400);
+  }
+
   // reveal on scroll
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 })();
+
+// app previews: each phone taps through its own tabs; the Saloon map slides its salon cards and pans to each salon
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-demo]').forEach(root => {
+    const views = [...root.querySelectorAll('.dview')];
+    const tabs = [...root.querySelectorAll('.dtabs button, .ptabs button')];
+    const list = root.dataset.list ? [...document.querySelectorAll(root.dataset.list + ' button')] : [];
+    const tap = root.querySelector('.tap');
+    const type = root.querySelector('.dtype');
+    const wait = root.querySelector('.dwaitc'), ahead = root.querySelector('.daheadc');
+    const mc = root.querySelector('.mcards'), pan = root.querySelector('.mpan'), vp = root.querySelector('.mapvp');
+    const cards = mc ? [...mc.querySelectorAll('.mcard')] : [], pins = pan ? [...pan.querySelectorAll('.mpin')] : [];
+    let cur = 0, timer = null, typing = null, cardTimer = null, visible = true, k = 0, auto = false;
+
+    const centre = i => {
+      if (!pan || !pins[i]) return;
+      const w = vp.clientWidth, h = vp.clientHeight;
+      const x = parseFloat(pins[i].style.left) / 100 * pan.offsetWidth, y = parseFloat(pins[i].style.top) / 100 * pan.offsetHeight;
+      const tx = Math.min(0, Math.max(w - pan.offsetWidth, w / 2 - x)), ty = Math.min(0, Math.max(h - pan.offsetHeight, h * .38 - y));
+      pan.style.transform = `translate(${tx}px,${ty}px)`;
+    };
+    const pick = (i, scroll) => {
+      k = i;
+      cards.forEach((c, j) => c.classList.toggle('on', j === i));
+      pins.forEach((p, j) => p.classList.toggle('on', j === i));
+      centre(i);
+      if (scroll && mc) { auto = true; mc.scrollTo({ left: cards[i].offsetLeft - (mc.clientWidth - cards[i].offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => auto = false, 600); }
+    };
+    if (mc) {
+      let t;
+      mc.addEventListener('scroll', () => {
+        if (auto) return;
+        clearTimeout(t);
+        t = setTimeout(() => {
+          const mid = mc.scrollLeft + mc.clientWidth / 2;
+          let best = 0, d = 1e9;
+          cards.forEach((c, j) => { const e = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (e < d) { d = e; best = j; } });
+          if (best !== k) pick(best, false);
+          clearInterval(cardTimer);
+        }, 90);
+      }, { passive: true });
+      pins.forEach((p, j) => p.addEventListener('click', () => { clearInterval(cardTimer); pick(j, true); }));
+      cards.forEach((c, j) => c.addEventListener('click', () => { clearInterval(cardTimer); pick(j, true); }));
+    }
+    const typeAsk = () => {
+      if (!type) return;
+      const text = type.dataset.say || 'Knotless braids by Saturday';
+      clearInterval(typing); type.textContent = type.dataset.hint || 'What do you need?'; type.classList.remove('typed');
+      if (reduce) return;
+      let i = 0; setTimeout(() => { type.classList.add('typed'); typing = setInterval(() => { type.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(typing); }, 55); }, 500);
+    };
+    const show = (n, user) => {
+      cur = n;
+      views.forEach((v, i) => v.classList.toggle('on', i === n));
+      tabs.forEach((t, i) => { t.classList.toggle('on', i === n); t.setAttribute('aria-pressed', i === n); });
+      list.forEach((t, i) => t.classList.toggle('on', i === n));
+      if (tap && !reduce && tabs[n]) { tap.style.left = (tabs[n].offsetLeft + tabs[n].offsetWidth / 2) + 'px'; tap.classList.remove('go'); void tap.offsetWidth; tap.classList.add('go'); }
+      if (n === 0) typeAsk();
+      clearInterval(cardTimer);
+      if (mc && views[n].contains(mc)) {
+        pick(0, true);
+        if (!reduce) cardTimer = setInterval(() => pick((k + 1) % cards.length, true), 1500);
+      }
+      clearInterval(timer);
+      if (!reduce) timer = setInterval(next, user ? 7000 : (mc && views[n].contains(mc) ? 4800 : 3600));
+    };
+    const next = () => { if (visible) show((cur + 1) % views.length); };
+    [...tabs, ...list].forEach(b => b.addEventListener('click', () => show(+(b.dataset.go ?? tabs.indexOf(b)), true)));
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(root);
+    addEventListener('resize', () => centre(k));
+    show(0);
+    if (wait && ahead && !reduce) { let m = 25; setInterval(() => { if (!visible) return; m = m <= 5 ? 25 : m - 5; const p = m >= 20 ? 3 : m >= 10 ? 2 : 1; wait.textContent = '~' + m + ' min'; ahead.textContent = p + (p === 1 ? ' person' : ' people') + ' before you'; }, 2200); }
+  });
+}

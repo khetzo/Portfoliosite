@@ -183,3 +183,34 @@ svg.line{fill:none!important;stroke:currentColor;stroke-width:1.8;stroke-linecap
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* hero typing and code window */
+.typed{color:var(--blue2)}
+.caret{display:inline-block;width:3px;height:.9em;margin-left:4px;vertical-align:-.08em;background:var(--blue2);animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.code{position:absolute;right:-10%;bottom:6%;width:min(260px,70%);border-radius:16px;background:#0d0f14;color:#c9d1e6;box-shadow:0 24px 50px -20px rgba(0,0,0,.7),0 0 0 1px #232838;overflow:hidden;animation:bob 7s ease-in-out infinite;animation-delay:-3s}
+.codebar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#141826;font-size:11.5px;color:#8a93ab}
+.codebar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.codebar i:nth-child(2){background:#febc2e}.codebar i:nth-child(3){background:#28c840}
+.codebar span{margin-left:6px}
+.code pre{margin:0;padding:12px 14px;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap}
+.code .k{color:#c8f53c}.code .s{color:#9fb2ff}.code .c{color:#6b7591}
+.f3{bottom:auto;top:-4%;left:auto;right:4%}
+@media(max-width:900px){.code{right:-6%;bottom:-6%;width:62%}}
+
+/* journey timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:18px}
+.timeline::before{content:"";position:absolute;left:43px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--blue2),var(--lime))}
+.timeline li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:22px;align-items:start}
+.when{position:relative;z-index:1;justify-self:center;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:15px;padding:8px 12px;border-radius:999px;background:var(--night);color:var(--lime);box-shadow:0 0 0 6px var(--bg)}
+.timeline li>div{padding:22px 24px;border-radius:20px;background:var(--bg2);transition:transform .35s var(--ease)}
+.timeline li>div:hover{transform:translateX(6px)}
+.timeline h3{margin:0 0 6px}.timeline p{margin:0;color:var(--mute)}
+.timeline .now .when{background:var(--lime);color:var(--night)}
+@media(max-width:600px){.timeline::before{left:31px}.timeline li{grid-template-columns:64px minmax(0,1fr);gap:14px}.when{font-size:13px;padding:6px 9px}}
+
+/* Creative Coder card spans the row */
+.featured{grid-template-columns:1fr}
+.feat{min-height:280px;padding:34px}
+.feat .art{place-items:center end;padding:0 clamp(24px,6vw,80px) 0 0}
+.feat h3,.feat p,.feat .status,.feat .go{max-width:52ch}
+@media(max-width:700px){.feat .art{place-items:start center;padding:28px 0 0}.feat{min-height:340px}}
