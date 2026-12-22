@@ -1,541 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="mediaqueries.css" />
-  </head>
-  <body>
-    <nav id="desktop-nav">
-      <div class="logo">Mbedzi</div>
-      <div>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>Mbedzi Eli · Full-stack developer</title>
+<meta name="description" content="Mbedzi Eli is a full-stack software developer in Polokwane, South Africa, building mobile and web apps with React, React Native and TypeScript.">
+<meta name="theme-color" content="#0d0f14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d0f14'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23c8f53c'%3EM%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="nav" id="top">
+  <div class="wrap navrow">
+    <a class="brand" href="#top"><span class="mark">M</span><span>Mbedzi Eli</span></a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact" class="btn small">Contact me</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.5"/><path class="sun" d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><path class="moon" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap herogrid">
+      <div class="herotext">
+        <p class="pill reveal"><span class="dot"></span> Software developer · Polokwane, South Africa</p>
+        <h1 class="reveal">Hi, I'm Mbedzi Eli. I build apps people enjoy using.</h1>
+        <p class="lead reveal">Full-stack software developer in Polokwane, South Africa. I design and build mobile and web apps with React, React Native and TypeScript, and I'm the founder of Creative Coder.</p>
+        <div class="cta reveal">
+          <a class="btn" href="#projects">See my work <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="./assets/resume-example.pdf" target="_blank" rel="noopener">Download CV</a>
+        </div>
+        <div class="socials reveal">
+          <a href="https://www.linkedin.com/in/mbedzi-mukhethwa-62a89b183" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a>
+          <a href="https://github.com/khetzo" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+          <a href="mailto:mbedzimukhethwa50@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" class="line"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a>
+          <a href="https://wa.me/27767786789" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" class="line"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.3-1.8-.9-.8.8a4 4 0 0 1-2.5-2.5l.8-.8-.9-1.8z"/></svg></a>
+        </div>
+      </div>
+      <div class="heroart reveal" aria-hidden="true">
+        <div class="photo"><img src="./assets/profile-720.jpg" width="720" height="720" alt=""></div>
+        <div class="float f1"><b>2+ yrs</b><span>building apps</span></div>
+        <div class="float f2"><span class="live"></span><b>React · TS</b><span>front to back</span></div>
+        <div class="float f3"><b>BSc</b><span>Maths &amp; Computer Science</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Tools I use"><div class="marquee" id="marquee"></div></section>
+
+  <section class="band" id="about">
+    <div class="wrap aboutgrid">
+      <div class="head reveal">
+        <p class="kicker">About me</p>
+        <h2>Clean, fast apps, from the first sketch to launch.</h2>
+      </div>
+      <div class="abouttext reveal">
+        <p>I'm a full-stack developer with a strong focus on mobile and front-end work. I build cross-platform apps with React and React Native, design clear interfaces, and connect them to solid back ends with Node.js, SQL databases, Supabase and Firebase.</p>
+        <p>I like solving real problems for real people: skipping the queue at the salon, finding a lift going your way, or making a dashboard easy to read. I also help newer developers get set up and unstuck.</p>
+        <div class="facts">
+          <div class="fact"><b>2+ years</b><span>Professional experience, front end and back end</span></div>
+          <div class="fact"><b>BSc</b><span>Mathematics and Computer Science, University of Limpopo, 2024</span></div>
+          <div class="fact"><b>Founder</b><span>Creative Coder, a software studio in Polokwane</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" id="skills">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>What I work with</h2>
+        <p>The tools I use every week, across mobile, web and back end.</p>
+      </div>
+      <div class="row" id="skillRow"></div>
+    </div>
+  </section>
+
+  <section class="band" id="projects">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Featured projects</h2>
+        <p>Products I'm building now under Creative Coder.</p>
+      </div>
+      <div class="featured" id="featured"></div>
+      <div class="head reveal more">
+        <h3>More from my GitHub</h3>
+        <a class="textlink" href="https://github.com/khetzo?tab=repositories" target="_blank" rel="noopener">All repositories →</a>
+      </div>
+      <div class="row" id="projectRow"></div>
+    </div>
+  </section>
+
+  <section class="band tint" id="contact">
+    <div class="wrap contactgrid">
+      <div class="reveal">
+        <p class="kicker">Contact</p>
+        <h2>Let's build something.</h2>
+        <p class="lead">Hiring, a project or a question? Send a message and I'll get back to you.</p>
+        <ul class="contactlist">
+          <li><a href="mailto:mbedzimukhethwa50@gmail.com"><svg viewBox="0 0 24 24" class="line"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>mbedzimukhethwa50@gmail.com</a></li>
+          <li><a href="tel:+27767786789"><svg viewBox="0 0 24 24" class="line"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call me</a></li>
+          <li><a href="https://wa.me/27767786789" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="line"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>WhatsApp</a></li>
+          <li><span><svg viewBox="0 0 24 24" class="line"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Polokwane, Limpopo, South Africa</span></li>
         </ul>
       </div>
-    </nav>
-    <nav id="hamburger-nav">
-      <div class="logo">Mbedzi mukhetwa</div>
-      <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="menu-links">
-          <li><a href="#about" onclick="toggleMenu()">About</a></li>
-          <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
-          <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-          <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-        </div>
-      </div>
-    </nav>
-    <section id="profile">
-      <div class="section__pic-container">
-        <img src="./assets/profile_pic.jpeg" alt="Mbedzi mukhetwa profile picture" class="profile-pic" />
-      </div>
-      <div class="section__text">
-        <p class="section__text__p1">Hello, I'm</p>
-        <h1 class="title">Mbedzi Eli</h1>
-        <p class="section__text__p2">Software Developer</p>
-        <div class="btn-container">
-          <button
-            class="btn btn-color-2"
-            onclick="window.open('./assets/resume-example.pdf')"
-          >
-            Download CV
-          </button>
-          <button class="btn btn-color-1" onclick="location.href='./#contact'">
-            Contact Info
-          </button>
-        </div>
-        <div id="socials-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="My LinkedIn profile"
-            class="icon"
-            onclick="location.href='https://https://www.linkedin.com/in/mbedzi-mukhetwa-62a89b183//'"
-          />
-           <img
-            src="./assets/email.png"
-            alt="Email icon"
-            class="icon contact-icon email-icon"
-             onclick="location.href='mailto:mbedzimukhethwa50@gmail.com'"
-          />
-          <img
-            src="./assets/github.png"
-            alt="My Github profile"
-            class="icon"
-            onclick="location.href='https://https://github.com/khetzo/khetzo/'"
-          />
-          <button id="contactButton"
-         
-          >Call Me</button>
-
-          <div id="popup" class="hidden">
-            <div class="popup-content">
-                <div class="circle">
-                  <div class="icon">📞</div>
-                </div>
-                <p class="section__text__p1">phone connecting...</p>
-            </div>
-           
-        </div>
-        </div>
-      </div>
-    </section>
-    
-    <section id="about">
-      <p class="section__text__p1">Get To Know More</p>
-      <h1 class="title">About Me</h1>
-    <br>
-    <br>
-      <div class="section-container">
-        <div class="section__pic-container">
-          <img
-            src="./assets/About_pic.png"
-            alt="Profile picture"
-            class="about-pic"
-          />
-        </div>
-        <div class="about-details-container">
-          <div class="about-containers">
-            <div class="details-container">
-              <img
-                src="./assets/experience.png"
-                alt="Experience icon"
-                class="icon"
-              />
-              <h3>Experience</h3>
-              <p>2+ years <br />Frontend Development <br />1 year experince of <br /> full stack Developer </p>
-            </div>
-            <div class="details-container">
-              <img
-                src="./assets/education.png"
-                alt="Education icon"
-                class="icon"
-              />
-              <h3>Education</h3>
-              <p>B.Sc. Bachelors Degree<br />in Mathematical and Computer Scince</p>
-            </div>
-          </div>
-          <div class="text-container">
-            <p>
-              I’m a dedicated software developer with a strong focus on mobile development, proficient in  Python JavaScript and
-               React for creating high-performance, cross-platform applications.
-                My expertise extends to designing intuitive user interfaces using Adobe XD,
-                 ensuring a seamless user experience. 
-              On the backend, I’m experienced with SQL and MySQL, adept at
-               managing and optimizing databases to support robust and scalable 
-               applications. My approach combines technical skills with a passion for
-                problem-solving, aiming to deliver innovative solutions and drive projec
-                t success.
-             
-            </p>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#experience'"
-      />
-    </section>
-    <section id="experience">
-      <p class="section__text__p1">Explore My</p>
-      <h1 class="title">Experience</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container">
-            <h2 class="experience-sub-title">Frontend Development</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>HTML</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>CSS</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>SASS</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>JavaScript</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>TypeScript</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Material UI</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-            </div>
-          </div>
-          <div class="details-container">
-            <h2 class="experience-sub-title">Backend Development</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>PostgreSQL</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>mangoDB</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>MySQL</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Node JS</h3>
-                  <p>Intermediate</p>
-                </div>
-                <br>
-                  
-              </article>
-<article>
-              <div>
-                  <h3>AZURE</h3>
-                  <p>Intermediate</p>
-                </div>
-                </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Express JS</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Git</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#projects'"
-      />
-    </section>
-    <section id="projects">
-      <p class="section__text__p1">Browse My Recent</p>
-      <h1 class="title">My Software Development Program</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/marketplace.jpg"
-                alt="Project 1"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Market Place</h2>
-            
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/khetzo/Mapgeo2'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/khetzo?tab=repositories'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/game.jpg"
-                alt="Project 2"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Probability Game</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/khetzo/ProbabilityGame'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/khetzo?tab=repositories'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/textToSpeach.webp"
-                alt="Project 3"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Text->Speach</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://https://github.com/khetzo/text-to-speach'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/khetzo?tab=repositories'"
-              >
-                clone app
-              </button>
-            </div>
-          </div>
-          
-        </div>
-      </div>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/cameraAI.webp"
-                alt="Project 1"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">CameraAI </h2>
-            
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/khetzo/CameraAi'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/khetzo?tab=repositories'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/Istudy_app/icon.png"
-                alt="Project 2"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">istudy app</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/khetzo/ISTUDY-APP'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/khetzo?tab=repositories'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/Ecomence/delevaryapp.jpg"
-                alt="Project 3"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Delevary App</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/khetzo/WHICHQ-APP'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/khetzo?tab=repositories'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#contact'"
-      />
-    </section>
-
-
-    <section id="contact">
-
-      
-      <p class="section__text__p1">Get in Touch</p>
-      <h1 class="title">Contact Me</h1>
-
-
-      <div class="contact-info-upper-container">
-        
-       
-      </div>
-
-    </section>
-    <section class="contact-section">
-      <div class="contact-container " >
-        <h1 class="contact-title">Get in Touch</h1>
-        <p class="contact-description">I'd love to hear from you! Please fill out the form below or reach out to me directly through email.</p>
-       <div class="contact-form">
-  <form id="contactForm">
-    <div class="form-group">
-      <label for="name">Name</label>
-      <input type="text" id="name" name="name" required />
+      <form class="form reveal" id="contactForm" novalidate>
+        <div class="field"><label for="cname">Your name</label><input id="cname" name="name" autocomplete="name" data-check="name" required maxlength="80"><span class="ferr" aria-live="polite"></span></div>
+        <div class="field"><label for="cemail">Email</label><input id="cemail" name="email" type="email" autocomplete="email" data-check="email" required maxlength="120"><span class="ferr" aria-live="polite"></span></div>
+        <div class="field"><label for="cmsg">Message</label><textarea id="cmsg" name="message" rows="5" data-min="10" required maxlength="2000"></textarea><span class="ferr" aria-live="polite"></span></div>
+        <button class="btn" type="submit">Send message <span aria-hidden="true">→</span></button>
+        <p class="formnote" id="formNote" aria-live="polite">This opens your email app with the message filled in.</p>
+      </form>
     </div>
-    <div class="form-group">
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" required />
-    </div>
-    <div class="form-group">
-      <label for="message">Message</label>
-      <textarea id="message" name="message" rows="4" required></textarea>
-    </div>
-    <button type="submit" class="submit-btn">Send Message</button>
-    <div class="response" id="responseMessage"></div>
-  </form>
-</div>
-       
-      </div>
-    </section>
- <div class="message-list-container" id="messageListContainer">
-    <ul class="message-list" id="messageList"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap footrow">
+    <a class="brand" href="#top"><span class="mark">M</span><span>Mbedzi Eli</span></a>
+    <nav aria-label="Footer"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+    <p>© <span id="year">2026</span> Mbedzi Mukhethwa Eli</p>
   </div>
-    <footer>
-      <nav>
-        <div class="nav-links-container">
-          <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-      </nav>
-      <p>Copyright &#169; 2023 Mbedzi mukhetwa. All Rights Reserved.</p>
-    </footer>
-    
-    <script src="script.js"></script>
-    <script src="emailList.js"></script>
-  </body>
+</footer>
+
+<script src="script.js?v=2"></script>
+</body>
 </html>
